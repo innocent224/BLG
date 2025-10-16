@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="/CSS/index.css">
+  <title>Simple Blog App</title>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">BLG</div>
+        <div>
+          <h1>Simple Blog App</h1>
+          <p class="lead">Create, edit and manage posts — stored locally in your browser.</p>
+        </div>
+      </div>
+
+      <div class="controls">
+        <input id="searchInput" class="input" placeholder="Search posts by title or author..." />
+        <select id="sortSelect" class="select">
+          <option value="new">Newest first</option>
+          <option value="old">Oldest first</option>
+        </select>
+        <button id="newPostBtn" class="btn">New Post</button>
+      </div>
+    </header>
+
+    <main class="main">
+      <section class="feed" id="feed">
+        <!-- posts will be injected here -->
+      </section>
+
+      <aside class="sidebar">
+        <div class="card">
+          <h3>About</h3>
+          <p class="muted">This is a small client-side blog app demo. Posts are saved to your browser's localStorage. You can export and import posts below.</p>
+          <hr class="sep"/>
+          <div class="flex">
+            <button id="exportBtn" class="btn ghost">Export JSON</button>
+            <button id="importBtn" class="btn ghost">Import JSON</button>
+          </div>
+          <input id="importFile" type="file" accept="application/json" style="display:none;margin-top:8px" />
+        </div>
+
+        <div class="card">
+          <h4>Stats</h4>
+          <p class="muted" id="stats">Loading…</p>
+          <hr class="sep"/>
+          <div class="muted">Tip: Click "New Post" to add one. Use edit to update.</div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <!-- Modal (hidden until needed) -->
+  <div id="modalRoot" style="display:none"></div>
+
+  <script src="/JS/index.js"></script>
+</body>
+</html>
